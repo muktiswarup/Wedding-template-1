@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ananya &amp; Aditya · Shubha Bibaha</title>
+<meta name="claude:search" content="A mobile-first animated Odia (Indian) wedding invitation website with an opening gate, falling marigold petals, soft sitar-style background music, countdown, ceremony timeline, venue and RSVP. Looks like a royal maroon and gold digital shaadi card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Noto+Serif+Oriya:wght@400;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a0710;--bg2:#4a0d1c;--gold:#f0c46b;--gold2:#fff1c1;--red:#c8102e;--ink:#fbeedd;--serif:'Cormorant Garamond',Georgia,serif;--cin:'Cinzel',Georgia,serif;--script:'Great Vibes',cursive;--odia:'Noto Serif Oriya',serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(120% 80% at 50% 0,var(--bg2),var(--bg) 60%) fixed;color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;overflow-x:hidden}
+body.lock{overflow:hidden;height:100%}
+canvas#p{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.gold{background:linear-gradient(100deg,#b8862b,var(--gold2) 30%,var(--gold) 50%,#b8862b 80%,var(--gold2));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.odia{font-family:var(--odia);color:var(--gold)}
+section{position:relative;padding:72px 24px;text-align:center;max-width:640px;margin:auto}
+h2{font-family:var(--cin);font-weight:500;letter-spacing:.22em;font-size:15px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.script{font-family:var(--script);font-size:clamp(46px,15vw,84px);line-height:1.05}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:18px 0}
+.orn:before,.orn:after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn:after{transform:scaleX(-1)}
+.rv{opacity:0;transform:translateY(40px) scale(.97);filter:blur(6px);transition:all 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none;filter:none}
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px}
+.door{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(160deg,#7a0f26,#3a0914);transition:transform 1.6s cubic-bezier(.77,0,.18,1);border:0 solid var(--gold)}
+.door.l{left:0;border-right-width:2px}.door.r{right:0;border-left-width:2px}
+.door:after{content:"";position:absolute;inset:14px;border:1px solid rgba(240,196,107,.5);border-radius:200px 200px 0 0}
+#gate.open .l{transform:translateX(-101%)}#gate.open .r{transform:translateX(101%)}
+#gate.open .gc{opacity:0;transform:scale(1.2);pointer-events:none}
+#gate.gone{display:none}
+.gc{position:relative;z-index:2;transition:all .9s}
+.gc .odia{font-size:22px}
+.mand{width:190px;height:190px;margin:10px auto;animation:spin 40s linear infinite;filter:drop-shadow(0 0 14px rgba(240,196,107,.5))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{display:inline-block;font-family:var(--cin);letter-spacing:.18em;font-size:13px;text-transform:uppercase;color:#2a0710;background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#c99432);border:0;border-radius:40px;padding:15px 30px;margin-top:20px;text-decoration:none;cursor:pointer;box-shadow:0 0 0 0 rgba(240,196,107,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(240,196,107,0)}100%{box-shadow:0 0 0 0 rgba(240,196,107,0)}}
+/* hero */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:40px}
+#hero .mand{width:120px;height:120px;margin:0 0 6px}
+.amp{font-family:var(--script);font-size:46px;color:var(--gold);display:block;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-4deg)}}
+.date{font-family:var(--cin);letter-spacing:.3em;font-size:14px;margin-top:6px}
+.scroll{margin-top:34px;width:24px;height:40px;border:1.5px solid var(--gold);border-radius:14px;position:relative}
+.scroll:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--gold);animation:dot 1.6s infinite}
+@keyframes dot{to{transform:translateY(14px);opacity:0}}
+/* cards */
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(240,196,107,.35);border-radius:22px;padding:26px 22px;backdrop-filter:blur(6px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.fam{display:grid;gap:16px;margin-top:22px}
+.fam b{display:block;font-family:var(--cin);font-weight:500;color:var(--gold);font-size:13px;letter-spacing:.2em;margin-bottom:4px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.cd div{padding:16px 4px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid rgba(240,196,107,.3)}
+.cd strong{display:block;font-family:var(--cin);font-size:28px;color:var(--gold2)}
+.cd span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.tl{position:relative;margin-top:30px;text-align:left;padding-left:34px}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),transparent)}
+.ev{position:relative;margin-bottom:22px}
+.ev:before{content:"";position:absolute;left:-33px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(240,196,107,.2),0 0 16px var(--gold)}
+.ev h3{font-family:var(--cin);font-weight:700;font-size:19px;color:var(--gold2)}
+.ev .odia{font-size:14px}
+.ev p{opacity:.85;font-size:17px}
+.ev .tm{font-family:var(--cin);font-size:12px;letter-spacing:.15em;color:var(--gold)}
+.ev.big{box-shadow:0 0 40px rgba(200,16,46,.45)}
+input,select{width:100%;font:inherit;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid rgba(240,196,107,.4);border-radius:14px;padding:14px;margin-top:12px;outline:0}
+input:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(240,196,107,.2)}
+option{color:#000}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn.o{background:none;color:var(--gold);border:1px solid var(--gold);animation:none;box-shadow:none}
+#mu{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 14px);z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(42,7,16,.7);backdrop-filter:blur(8px);color:var(--gold);font-size:20px;display:none;place-items:center;cursor:pointer}
+#mu.on{display:grid}
+#mu i{display:flex;gap:3px;align-items:flex-end;height:18px}
+#mu i b{width:3px;background:var(--gold);border-radius:2px;height:5px}
+#mu.play i b{animation:eq .9s ease-in-out infinite}
+#mu.play i b:nth-child(2){animation-delay:.2s}#mu.play i b:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:18px}}
+footer{padding:50px 24px calc(60px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--gold);font-size:15px}
+@media(min-width:760px){body{font-size:21px}section{padding:100px 24px}.fam{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="lock">
+<canvas id="p"></canvas>
+<button id="mu" aria-label="Toggle music"><i><b></b><b></b><b></b></i></button>
+
+<div id="gate">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="gc">
+    <div class="odia">ଶ୍ରୀ ଗଣେଶାୟ ନମଃ</div>
+    <svg class="mand" data-m viewBox="-100 -100 200 200"></svg>
+    <div class="odia" style="font-size:26px">ଶୁଭ ବିବାହ</div>
+    <h2 style="margin-top:8px">You are cordially invited</h2>
+    <button class="btn" id="openBtn">Open Invitation</button>
+    <p style="font-size:13px;opacity:.6;margin-top:16px">Tap to open · sound on ♪</p>
+  </div>
+</div>
+
+<section id="hero">
+  <div class="odia rv" style="font-size:20px">ଶ୍ରୀ ଜଗନ୍ନାଥ ଶରଣମ୍</div>
+  <svg class="mand rv" data-m viewBox="-100 -100 200 200"></svg>
+  <h2 class="rv">Shubha Bibaha</h2>
+  <div class="script gold rv" id="n1">Ananya</div>
+  <span class="amp rv">&amp;</span>
+  <div class="script gold rv" id="n2">Aditya</div>
+  <div class="orn rv">❖</div>
+  <div class="date rv" id="dt">21 · FEBRUARY · 2027</div>
+  <p class="rv" style="opacity:.8">Bhubaneswar, Odisha</p>
+  <div class="scroll"></div>
+</section>
+
+<section>
+  <h2 class="rv">With the blessings of</h2>
+  <p class="odia rv" style="font-size:18px">ଭଗବାନ ଶ୍ରୀ ଜଗନ୍ନାଥଙ୍କ ଆଶୀର୍ବାଦରେ</p>
+  <div class="orn rv">✦</div>
+  <p class="rv" style="font-style:italic;font-size:22px">Two souls, two families, one beautiful journey. With joy in our hearts and the grace of Lord Jagannath, we invite you to bless the union of our children.</p>
+  <div class="fam card rv">
+    <div><b>THE BRIDE’S FAMILY</b>Mr. &amp; Mrs. Bidyadhar Mohanty<br><span style="opacity:.7">Daughter of the house</span><br><i>Ananya</i></div>
+    <div><b>THE GROOM’S FAMILY</b>Mr. &amp; Mrs. Prafulla Satapathy<br><span style="opacity:.7">Son of the house</span><br><i>Aditya</i></div>
+  </div>
+  <p class="odia rv" style="margin-top:26px;font-size:17px">ଆପଣଙ୍କ ଶୁଭାଗମନ ପ୍ରତୀକ୍ଷାରେ</p>
+</section>
+
+<section>
+  <h2 class="rv">Counting down to forever</h2>
+  <div class="cd rv"><div><strong id="d">00</strong><span>Days</span></div><div><strong id="h">00</strong><span>Hrs</span></div><div><strong id="m">00</strong><span>Min</span></div><div><strong id="s">00</strong><span>Sec</span></div></div>
+</section>
+
+<section>
+  <h2 class="rv">The celebrations</h2>
+  <div class="script gold rv" style="font-size:48px">Wedding Rituals</div>
+  <div class="tl">
+    <div class="ev card rv"><div class="tm">FRI · 19 FEB · 10:00 AM</div><h3>Haldi</h3><div class="odia">ହଳଦୀ ଲଗାଣି</div><p>Turmeric, laughter and golden smiles.</p></div>
+    <div class="ev card rv"><div class="tm">SAT · 20 FEB · 7:00 PM</div><h3>Sangeet Sandhya</h3><div class="odia">ସଂଗୀତ ସନ୍ଧ୍ୟା</div><p>An evening of music, dance and dinner.</p></div>
+    <div class="ev card big rv"><div class="tm">SUN · 21 FEB · 7:00 PM</div><h3>Barajatra &amp; Bibaha</h3><div class="odia">ବରଯାତ୍ରା ଓ ବିବାହ</div><p>The groom’s procession, followed by the sacred vows at the auspicious muhurta.</p></div>
+    <div class="ev card rv"><div class="tm">MON · 22 FEB · 12:00 PM</div><h3>Chaturthi &amp; Reception</h3><div class="odia">ଚତୁର୍ଥୀ ଓ ସ୍ୱାଗତ ଭୋଜି</div><p>A blessing lunch with the newlyweds.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">The venue</h2>
+  <div class="card rv">
+    <div class="script gold" style="font-size:40px">Utkal Grand Convention</div>
+    <p style="opacity:.85">Jaydev Vihar, Bhubaneswar,<br>Odisha 751013</p>
+    <div class="row" style="margin-top:6px">
+      <a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jaydev+Vihar+Bhubaneswar">Get Directions</a>
+      <a class="btn o" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ananya+%26+Aditya+Wedding&dates=20270221T133000Z/20270221T190000Z&location=Bhubaneswar">Add to Calendar</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">Kindly respond</h2>
+  <div class="card rv">
+    <p class="odia" style="font-size:17px">ଆପଣଙ୍କ ଉପସ୍ଥିତି ଆମର ଆନନ୍ଦ</p>
+    <input id="nm" placeholder="Your name" autocomplete="name">
+    <select id="gs"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select>
+    <select id="at"><option>Joyfully attending</option><option>Sorry, can’t make it</option></select>
+    <button class="btn" id="rs">Send RSVP on WhatsApp</button>
+  </div>
+</section>
+
+<footer>
+  <div class="script gold" style="font-size:44px">Ananya &amp; Aditya</div>
+  <p class="odia" style="margin:8px 0">ଆପଣମାନଙ୍କ ସ୍ନେହାଶୀଷ ଆମର ପାଥେୟ</p>
+  <p style="opacity:.7">With love &amp; best compliments from all family members &amp; friends</p>
+  <p style="opacity:.5;font-size:13px;margin-top:14px">Shuvechha · ଶୁଭେଚ୍ଛା</p>
+</footer>
+
+<script>
+// ✏️ EDIT YOUR DETAILS HERE
+const CFG={date:'2027-02-21T19:00:00+05:30',wa:'919999999999'};
+
+// mandala
+document.querySelectorAll('[data-m]').forEach(s=>{let h='<g fill="none" stroke="#f0c46b" stroke-width=".8">';
+for(let i=0;i<16;i++)h+=`<ellipse rx="9" ry="34" cy="-52" transform="rotate(${i*22.5})" opacity=".9"/>`;
+for(let i=0;i<12;i++)h+=`<ellipse rx="6" ry="20" cy="-30" transform="rotate(${i*30+15})" stroke="#fff1c1"/>`;
+h+='<circle r="95"/><circle r="88" stroke-dasharray="2 4"/><circle r="14" fill="#c8102e" stroke="#f0c46b"/><circle r="6" fill="#f0c46b"/></g>';s.innerHTML=h});
+
+// reveal
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+const rv=()=>document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.closest('#hero')?i*.18:0)+'s';io.observe(el)});
+
+// countdown
+const T=new Date(CFG.date).getTime(),$=id=>document.getElementById(id);
+function tick(){let t=Math.max(0,T-Date.now());const p=n=>String(n).padStart(2,'0');
+$('d').textContent=p(Math.floor(t/864e5));$('h').textContent=p(Math.floor(t/36e5%24));$('m').textContent=p(Math.floor(t/6e4%60));$('s').textContent=p(Math.floor(t/1e3%60))}
+tick();setInterval(tick,1000);
+
+// music: synthesized sitar-like raga (no external files)
+let ac,master,tm,idx=3,playing=false;
+const sc=[293.66,329.63,369.99,440,493.88,587.33,659.25,739.99];
+function pluck(f,v=.35){const t=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();
+o.type='sawtooth';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2.003;lp.type='lowpass';lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(500,t+1.4);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+2);
+o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+2.1);o2.stop(t+2.1)}
+function note(){if(Math.random()<.18)return;idx=Math.max(0,Math.min(7,idx+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));pluck(sc[idx]);if(Math.random()<.25)setTimeout(()=>pluck(sc[Math.min(7,idx+1)],.2),210)}
+function startM(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;
+const dl=ac.createDelay();dl.delayTime.value=.42;const fb=ac.createGain();fb.gain.value=.42;dl.connect(fb);fb.connect(dl);master.connect(ac.destination);master.connect(dl);dl.connect(ac.destination);
+[146.83,220,293.66].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.07/(i+1);o.connect(g);g.connect(master);o.start()})}
+ac.resume();master.gain.cancelScheduledValues(0);master.gain.linearRampToValueAtTime(.85,ac.currentTime+2.5);clearInterval(tm);tm=setInterval(note,430);playing=true;$('mu').classList.add('play')}
+function stopM(){if(!ac)return;master.gain.linearRampToValueAtTime(0,ac.currentTime+.6);clearInterval(tm);playing=false;$('mu').classList.remove('play')}
+$('mu').onclick=()=>playing?stopM():startM();
+
+// gate
+$('openBtn').onclick=()=>{try{startM()}catch(e){}
+const g=$('gate');g.classList.add('open');$('mu').classList.add('on');
+setTimeout(()=>{document.body.classList.remove('lock');g.classList.add('gone');rv();burst=60},1500)};
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():playing&&ac.resume()});
+
+// RSVP
+$('rs').onclick=()=>{const n=$('nm').value.trim()||'A guest';
+const msg=`Namaskar! This is ${n}. ${$('at').value} — ${$('gs').value} — for Ananya & Aditya’s wedding on 21 Feb 2027.`;
+open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg),'_blank')};
+
+// falling petals
+const cv=$('p'),cx=cv.getContext('2d');let W,H,P=[],burst=0;
+function rs(){const r=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*r;H=cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)}
+rs();addEventListener('resize',rs);
+const cols=['#ffb703','#fb8500','#f0c46b','#e5383b','#ffd166'];
+function mk(top){const s=5+Math.random()*9;return{x:Math.random()*innerWidth,y:top?-20:Math.random()*innerHeight,s,vy:.5+Math.random()*1.1,vx:(Math.random()-.5)*.6,r:Math.random()*6,vr:(Math.random()-.5)*.05,ph:Math.random()*9,c:cols[Math.floor(Math.random()*cols.length)]}}
+const N=innerWidth<600?22:40;for(let i=0;i<N;i++)P.push(mk());
+(function loop(){cx.clearRect(0,0,innerWidth,innerHeight);
+if(burst>0){burst--;P.push(mk(true))}if(P.length>N&&burst<=0)P.length=Math.max(N,P.length-1);
+for(const p of P){p.y+=p.vy;p.ph+=.02;p.x+=p.vx+Math.sin(p.ph)*.5;p.r+=p.vr;
+if(p.y>innerHeight+20){Object.assign(p,mk(true))}
+cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=.8;cx.fillStyle=p.c;cx.beginPath();cx.ellipse(0,0,p.s,p.s*.55*Math.abs(Math.cos(p.ph)+.3),0,0,6.3);cx.fill();cx.restore()}
+requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
